@@ -138,7 +138,8 @@ http://127.0.0.1:8000/
 ### 🏠 Home Page
 
 ```
-(Add Screenshot)
+<img width="903" height="388" alt="image" src="https://github.com/user-attachments/assets/7649925a-210f-47b6-b286-252854ccb1a3" />
+
 ```
 
 ### 🔐 Login
