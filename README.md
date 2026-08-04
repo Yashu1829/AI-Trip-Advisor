@@ -1,46 +1,51 @@
 # 🌍 AI Trip Advisor
 
 <p align="center">
-  <b>An AI-powered travel planning web application built with Django and Google Gemini AI.</b>
+  <img src="https://img.shields.io/badge/Django-5.0-green?style=for-the-badge&logo=django" />
+  <img src="https://img.shields.io/badge/Python-3.x-blue?style=for-the-badge&logo=python" />
+  <img src="https://img.shields.io/badge/Google-Gemini-orange?style=for-the-badge&logo=google" />
+  <img src="https://img.shields.io/badge/License-MIT-success?style=for-the-badge" />
 </p>
 
-<p align="center">
-  Generate personalized travel itineraries based on your destination, budget, duration, and preferences.
-</p>
+<h3 align="center">
+AI-Powered Travel Planning Web Application using Django & Google Gemini AI
+</h3>
 
 ---
 
-## 📌 Overview
+# 📖 Overview
 
-AI Trip Advisor is a smart travel planning platform that leverages **Google Gemini AI** to generate personalized travel itineraries. Users can create accounts, manage trips, and receive intelligent travel recommendations through a clean and user-friendly interface.
+**AI Trip Advisor** is an intelligent travel planning platform that generates personalized travel itineraries using **Google Gemini AI**. Users can register, log in, create travel plans, and receive customized trip recommendations based on destination, duration, budget, and preferences.
+
+The application simplifies travel planning by providing AI-generated schedules, destination insights, and organized itineraries through a user-friendly web interface.
 
 ---
 
-## ✨ Features
+# ✨ Features
 
-- 🔐 User Registration & Login
-- 🤖 AI-powered Trip Planning
-- 🗺️ Personalized Travel Itineraries
-- 📅 Day-wise Trip Suggestions
+- 🔐 Secure User Authentication
+- 🤖 AI-powered Travel Itinerary Generation
+- 🗺️ Personalized Trip Planning
+- 📅 Day-wise Travel Schedule
 - 💰 Budget-based Recommendations
-- 📍 Destination Planning
-- 🎯 User-friendly Dashboard
-- ⚡ Fast and Responsive Interface
+- 🌍 Destination Planning
+- 👤 User Dashboard
+- ⚡ Responsive User Interface
 
 ---
 
-## 🛠️ Tech Stack
+# 🛠 Tech Stack
 
 ### Backend
 - Python
 - Django
 
 ### Frontend
-- HTML
-- CSS
+- HTML5
+- CSS3
 - JavaScript
 
-### AI
+### AI Integration
 - Google Gemini API
 
 ### Database
@@ -52,9 +57,9 @@ AI Trip Advisor is a smart travel planning platform that leverages **Google Gemi
 
 ---
 
-## 📂 Project Structure
+# 📂 Project Structure
 
-```
+```text
 AI-Trip-Advisor/
 │
 ├── AI-Trip-Advisor/
@@ -68,62 +73,65 @@ AI-Trip-Advisor/
 │   ├── views.py
 │   ├── models.py
 │   ├── urls.py
-│   └── forms.py
+│   ├── forms.py
+│   └── static/
+│
+├── screenshots/
 │
 ├── manage.py
-├── requirement.txt
+├── requirements.txt
 └── README.md
 ```
 
 ---
 
-## 🚀 Installation
+# 🚀 Installation
 
-### Clone Repository
+## Clone Repository
 
 ```bash
 git clone https://github.com/Yashu1829/AI-Trip-Advisor.git
 ```
 
-### Move into project
+## Move into Project
 
 ```bash
 cd AI-Trip-Advisor
 ```
 
-### Create Virtual Environment
+## Create Virtual Environment
 
 ```bash
 python -m venv venv
 ```
 
-### Activate Virtual Environment
+## Activate Virtual Environment
 
-Windows
+### Windows
 
 ```bash
 venv\Scripts\activate
 ```
 
-Linux / Mac
+### Linux / macOS
 
 ```bash
 source venv/bin/activate
 ```
 
-### Install Dependencies
+## Install Dependencies
 
 ```bash
-pip install -r requirement.txt
+pip install -r requirements.txt
 ```
 
-### Run Server
+## Run Server
 
 ```bash
 python manage.py runserver
 ```
 
-Open
+Visit:
 
 ```
 http://127.0.0.1:8000/
@@ -131,69 +139,112 @@ http://127.0.0.1:8000/
 
 ---
 
-## 📷 Screenshots
+# 📸 Application Screenshots
 
-> Add screenshots here after uploading.
+## 🏠 Home Page
 
-### 🏠 Home Page
+![Home](screenshots/home.png)
 
-```
-<img width="903" height="388" alt="image" src="https://github.com/user-attachments/assets/7649925a-210f-47b6-b286-252854ccb1a3" />
+---
 
-```
+## 🔐 Login Page
 
-### 🔐 Login
+![Login](screenshots/login.png)
 
-```
-(Add Screenshot)
-```
+---
 
-### ✈️ Trip Planner
+## 📝 Register Page
 
-```
-(Add Screenshot)
-```
+![Register](screenshots/register.png)
 
-### 🤖 AI Generated Itinerary
+---
 
-```
-(Add Screenshot)
+## 📊 Dashboard
+
+![Dashboard](screenshots/dashboard.png)
+
+---
+
+## ✈️ Trip Planner
+
+![Trip Planner](screenshots/trip-planner.png)
+
+---
+
+## 🤖 AI Generated Itinerary
+
+![AI Itinerary](screenshots/itinerary.png)
+
+---
+
+# ⚙️ Workflow
+
+```text
+User Login
+      │
+      ▼
+Enter Travel Details
+      │
+      ▼
+Google Gemini AI
+Generates Personalized Itinerary
+      │
+      ▼
+Display Trip Plan
+      │
+      ▼
+Save & Manage Trips
 ```
 
 ---
 
-## 💡 Future Enhancements
+# 🎯 Key Highlights
 
-- 🌎 Google Maps Integration
-- 📍 Nearby Attractions
-- 🌤️ Live Weather Information
-- 🏨 Hotel Recommendation System
+- AI-assisted travel planning
+- Personalized itinerary generation
+- Django authentication system
+- Clean and responsive interface
+- Easy-to-use dashboard
+- Gemini AI integration
+- Modular Django architecture
+
+---
+
+# 💡 Future Enhancements
+
+- 🌍 Google Maps Integration
+- ☁️ Weather Forecast API
+- 🏨 Hotel Recommendations
 - 🍽️ Restaurant Suggestions
+- 📍 Nearby Tourist Attractions
 - 💸 Expense Tracker
-- 📱 Mobile Responsive UI Improvements
+- 📱 Mobile Responsive Design Improvements
+- ❤️ Wishlist & Favourite Destinations
+- 🎤 Voice-based Trip Planning
 
 ---
 
-## 📖 Learning Outcomes
+# 📚 Learning Outcomes
 
-This project helped in understanding:
+This project strengthened my understanding of:
 
-- Django Framework
+- Django Web Framework
+- Python Backend Development
 - AI API Integration
 - User Authentication
-- Dynamic Web Development
-- Prompt Engineering
-- Backend Development
 - Database Management
+- Prompt Engineering
+- Git & GitHub
+- Full Stack Web Development
 
 ---
 
-## 🤝 Contributing
+# 🤝 Contributing
 
 Contributions are welcome.
 
-1. Fork the repository
-2. Create your feature branch
+1. Fork this repository
+2. Create a new feature branch
 
 ```bash
 git checkout -b feature-name
@@ -202,26 +253,26 @@ git checkout -b feature-name
 3. Commit your changes
 
 ```bash
-git commit -m "Added new feature"
+git commit -m "Add new feature"
 ```
 
-4. Push
+4. Push to your branch
 
 ```bash
 git push origin feature-name
 ```
 
-5. Open a Pull Request
+5. Create a Pull Request
 
 ---
 
-## 📜 License
+# 📜 License
 
-This project is licensed under the MIT License.
+This project is licensed under the **MIT License**.
 
 ---
 
-## 👨‍💻 Author
+# 👨‍💻 Author
 
 **Yashwanth Chanda**
 
@@ -229,12 +280,12 @@ This project is licensed under the MIT License.
 
 ---
 
-## ⭐ Support
+# ⭐ Show Your Support
 
-If you found this project helpful, please consider giving it a ⭐ on GitHub.
+If you found this project useful, please consider giving it a ⭐ on GitHub.
 
 ---
 
 <p align="center">
-Made with ❤️ using Django & Google Gemini AI
+Made with ❤️ using Django, Python & Google Gemini AI
 </p>
