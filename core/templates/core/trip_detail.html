@@ -1,0 +1,206 @@
+{% extends 'core/base.html' %}
+{% load markdown_extras %}
+
+{% block title %}{{ trip.destination }} - AI Trip Advisor{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="row">
+        <div class="col-lg-8">
+            <div class="card shadow-sm mb-4">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h2 class="card-title mb-0">{{ trip.destination }}</h2>
+                        <span class="badge bg-primary">
+                            <i class="fas fa-dollar-sign me-1"></i>{{ trip.trippreference.budget }}
+                        </span>
+                    </div>
+                    <p class="text-muted">
+                        <i class="fas fa-calendar me-2"></i>
+                        {{ trip.start_date|date:"M d, Y" }} - {{ trip.end_date|date:"M d, Y" }}
+                    </p>
+                    
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-6">
+                            <div class="card bg-light">
+                                <div class="card-body">
+                                    <h6 class="card-subtitle mb-2 text-muted">Travel Preferences</h6>
+                                    <ul class="list-unstyled mb-0">
+                                        <li><i class="fas fa-clock me-2"></i>Preferred Time: {{ trip.trippreference.preferred_travel_time }}</li>
+                                        <li><i class="fas fa-exchange-alt me-2"></i>Max Layovers: {{ trip.trippreference.max_layovers }}</li>
+                                        <li><i class="fas fa-bed me-2"></i>Accommodation: {{ trip.trippreference.accommodation_type }}</li>
+                                        <li><i class="fas fa-car me-2"></i>Transportation: {{ trip.trippreference.transportation_preference }}</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="d-flex align-items-center mb-3">
+                                <i class="fas fa-money-bill-wave text-primary me-2"></i>
+                                <div>
+                                    <h6 class="mb-0">Budget</h6>
+                                    <p class="mb-0">₹{{ trip.trippreference.budget }}</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    {% if trip.is_ai_generated %}
+                        <div class="ai-suggestions">
+                            <h4 class="mb-3">
+                                <i class="fas fa-robot me-2"></i>AI Travel Suggestions
+                            </h4>
+                            <div class="card bg-light">
+                                <div class="card-body markdown-content">
+                                    {{ trip.ai_suggestions|markdown|safe }}
+                                </div>
+                            </div>
+                        </div>
+                    {% else %}
+                        <div class="text-center py-4">
+                            <i class="fas fa-spinner fa-spin fa-2x text-muted mb-3"></i>
+                            <p class="text-muted">Generating AI suggestions...</p>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-lg-4">
+            <div class="card shadow-sm mb-4">
+                <div class="card-body">
+                    <h5 class="card-title mb-3">Quick Actions</h5>
+                    <div class="d-grid gap-2">
+                        <a href="{% url 'dashboard' %}" class="btn btn-outline-primary">
+                            <i class="fas fa-arrow-left me-2"></i>Back to Dashboard
+                        </a>
+                        <button class="btn btn-primary" onclick="window.print()">
+                            <i class="fas fa-print me-2"></i>Print Trip Details
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    .ai-suggestions {
+        margin-top: 2rem;
+    }
+    
+    .ai-suggestions h4 {
+        color: var(--primary-color);
+    }
+    
+    .card {
+        border: none;
+        border-radius: 10px;
+    }
+    
+    .bg-light {
+        background-color: #f8f9fa !important;
+    }
+    
+    .list-unstyled li {
+        margin-bottom: 0.5rem;
+    }
+    
+    .list-unstyled li i {
+        color: var(--secondary-color);
+        width: 20px;
+    }
+    
+    @media print {
+        .btn, .navbar, footer {
+            display: none !important;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 100%;
+        }
+        
+        .card {
+            box-shadow: none !important;
+            border: 1px solid #dee2e6 !important;
+        }
+    }
+    
+    .markdown-content {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+    
+    .markdown-content h1,
+    .markdown-content h2,
+    .markdown-content h3,
+    .markdown-content h4 {
+        color: var(--primary-color);
+        margin-top: 1.5rem;
+        margin-bottom: 1rem;
+    }
+    
+    .markdown-content p {
+        margin-bottom: 1rem;
+        line-height: 1.6;
+    }
+    
+    .markdown-content ul,
+    .markdown-content ol {
+        margin-bottom: 1rem;
+        padding-left: 2rem;
+    }
+    
+    .markdown-content li {
+        margin-bottom: 0.5rem;
+    }
+    
+    .markdown-content strong {
+        font-weight: 600;
+    }
+    
+    .markdown-content em {
+        font-style: italic;
+    }
+    
+    .markdown-content blockquote {
+        border-left: 4px solid var(--primary-color);
+        padding-left: 1rem;
+        margin-left: 0;
+        color: #666;
+    }
+    
+    .markdown-content code {
+        background-color: #f8f9fa;
+        padding: 0.2rem 0.4rem;
+        border-radius: 3px;
+        font-family: monospace;
+    }
+    
+    .markdown-content pre {
+        background-color: #f8f9fa;
+        padding: 1rem;
+        border-radius: 5px;
+        overflow-x: auto;
+    }
+    
+    .markdown-content table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 1rem;
+    }
+    
+    .markdown-content th,
+    .markdown-content td {
+        padding: 0.75rem;
+        border: 1px solid #dee2e6;
+    }
+    
+    .markdown-content th {
+        background-color: #f8f9fa;
+        font-weight: 600;
+    }
+</style>
+{% endblock %} 

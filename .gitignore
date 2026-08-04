@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+
+db.sqlite3
+
+.env
+
+venv/
+.venv/
+
+.vscode/
+.idea/
+
+.DS_Store
+__MACOSX/

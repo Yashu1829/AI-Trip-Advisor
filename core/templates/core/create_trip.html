@@ -1,0 +1,116 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Create Trip - AI Trip Advisor{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card shadow-sm">
+                <div class="card-body p-4">
+                    <h2 class="card-title text-center mb-4">Create New Trip</h2>
+                    
+                    <form method="post" class="needs-validation" novalidate>
+                        {% csrf_token %}
+                        
+                        <div class="mb-4">
+                            <h4 class="mb-3">Trip Details</h4>
+                            <div class="row g-3">
+                                <div class="col-md-12">
+                                    <label for="{{ trip_form.destination.id_for_label }}" class="form-label">Destination</label>
+                                    {{ trip_form.destination }}
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="{{ trip_form.start_date.id_for_label }}" class="form-label">Start Date</label>
+                                    {{ trip_form.start_date }}
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="{{ trip_form.end_date.id_for_label }}" class="form-label">End Date</label>
+                                    {{ trip_form.end_date }}
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <h4 class="mb-3">Travel Preferences</h4>
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label for="{{ preference_form.budget.id_for_label }}" class="form-label">Budget (₹)</label>
+                                    {{ preference_form.budget }}
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="{{ preference_form.preferred_travel_time.id_for_label }}" class="form-label">Preferred Travel Time</label>
+                                    {{ preference_form.preferred_travel_time }}
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="{{ preference_form.max_layovers.id_for_label }}" class="form-label">Maximum Layovers</label>
+                                    {{ preference_form.max_layovers }}
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="{{ preference_form.accommodation_type.id_for_label }}" class="form-label">Accommodation Type</label>
+                                    {{ preference_form.accommodation_type }}
+                                </div>
+                                <div class="col-md-12">
+                                    <label for="{{ preference_form.transportation_preference.id_for_label }}" class="form-label">Transportation Preference</label>
+                                    {{ preference_form.transportation_preference }}
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-primary btn-lg">
+                                <i class="fas fa-plane-departure me-2"></i>Create Trip
+                            </button>
+                            <a href="{% url 'dashboard' %}" class="btn btn-outline-secondary">
+                                <i class="fas fa-arrow-left me-2"></i>Back to Dashboard
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    .form-label {
+        font-weight: 500;
+        color: var(--primary-color);
+    }
+    
+    .form-control {
+        border-radius: 0.5rem;
+    }
+    
+    .form-control:focus {
+        border-color: var(--secondary-color);
+        box-shadow: 0 0 0 0.25rem rgba(52, 152, 219, 0.25);
+    }
+    
+    select.form-control {
+        padding: 0.75rem;
+    }
+    
+    .card {
+        border: none;
+        border-radius: 1rem;
+    }
+    
+    .btn-primary {
+        padding: 0.8rem;
+        border-radius: 0.5rem;
+    }
+    
+    .btn-outline-secondary {
+        padding: 0.8rem;
+        border-radius: 0.5rem;
+    }
+    
+    h4 {
+        color: var(--primary-color);
+        font-weight: 600;
+    }
+</style>
+{% endblock %} 
